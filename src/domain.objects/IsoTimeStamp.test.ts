@@ -3,7 +3,7 @@ import type {
   IsoMonthStamp,
   IsoTimeStamp,
   IsoYearStamp,
-} from '@src/domain.objects/IsoTimeStamp';
+} from '@/src/domain.objects/IsoTimeStamp';
 
 describe('IsoTimeStamp types', () => {
   describe('IsoTimeStamp', () => {

@@ -1,12 +1,12 @@
 import { UnexpectedCodePathError } from 'helpful-errors';
 import type { PickOne } from 'type-fns';
 
-import type { IsoDurationShape } from '@src/domain.objects/IsoDurationShape';
+import type { IsoDurationShape } from '@/src/domain.objects/IsoDurationShape';
 import type {
   IsoDateStampRange,
   IsoTimeStampRange,
-} from '@src/domain.objects/IsoTimeStampRange';
-import { toMse } from '@src/domain.operations/casts/toMillisecondsSinceEpoch';
+} from '@/src/domain.objects/IsoTimeStampRange';
+import { toMse } from '@/src/domain.operations/casts/toMillisecondsSinceEpoch';
 import {
   MILLISECONDS_PER_DAY,
   MILLISECONDS_PER_HOUR,
@@ -15,7 +15,7 @@ import {
   MILLISECONDS_PER_SECOND,
   MILLISECONDS_PER_WEEK,
   MILLISECONDS_PER_YEAR,
-} from '@src/domain.operations/manipulate/toMilliseconds';
+} from '@/src/domain.operations/manipulate/toMilliseconds';
 
 /**
  * .what = calculates the duration of a time range

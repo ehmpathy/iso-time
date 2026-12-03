@@ -1,10 +1,10 @@
 import { given, then, when } from 'test-fns';
 
-import { asIsoDateStamp } from '@src/domain.operations/checks/isIsoDateStamp';
-import { asIsoTimeStamp } from '@src/domain.operations/checks/isIsoTimeStamp';
-import { addDuration } from '@src/domain.operations/manipulate/addDuration';
-import { getDuration } from '@src/domain.operations/manipulate/getDuration';
-import { subDuration } from '@src/domain.operations/manipulate/subDuration';
+import { asIsoDateStamp } from '@/src/domain.operations/checks/isIsoDateStamp';
+import { asIsoTimeStamp } from '@/src/domain.operations/checks/isIsoTimeStamp';
+import { addDuration } from '@/src/domain.operations/manipulate/addDuration';
+import { getDuration } from '@/src/domain.operations/manipulate/getDuration';
+import { subDuration } from '@/src/domain.operations/manipulate/subDuration';
 
 describe('addDuration integration', () => {
   given('a timestamp and duration workflow', () => {

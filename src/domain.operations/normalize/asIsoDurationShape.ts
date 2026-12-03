@@ -1,5 +1,5 @@
-import type { IsoDuration } from '@src/domain.objects/IsoDuration';
-import type { IsoDurationShape } from '@src/domain.objects/IsoDurationShape';
+import type { IsoDuration } from '@/src/domain.objects/IsoDuration';
+import type { IsoDurationShape } from '@/src/domain.objects/IsoDurationShape';
 
 /**
  * .what = regex pattern to parse iso 8601 duration strings

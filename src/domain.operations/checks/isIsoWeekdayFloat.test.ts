@@ -1,4 +1,4 @@
-import { isIsoWeekdayFloat } from '@src/domain.operations/checks/isIsoWeekdayFloat';
+import { isIsoWeekdayFloat } from '@/src/domain.operations/checks/isIsoWeekdayFloat';
 
 describe('isIsoWeekdayFloat', () => {
   it('should return true for weekday 1 (monday)', () => {

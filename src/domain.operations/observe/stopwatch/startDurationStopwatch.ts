@@ -2,8 +2,8 @@ import { hrtime } from 'process';
 import type { LogLevel } from 'simple-log-methods';
 import type { VisualogicContext } from 'visualogic';
 
-import type { IsoDuration } from '@src/domain.objects/IsoDuration';
-import { toMilliseconds } from '@src/domain.operations/manipulate/toMilliseconds';
+import type { IsoDuration } from '@/src/domain.objects/IsoDuration';
+import { toMilliseconds } from '@/src/domain.operations/manipulate/toMilliseconds';
 
 const roundToHundredths = (num: number) => Math.round(num * 100) / 100; // https://stackoverflow.com/a/14968691/3068233
 

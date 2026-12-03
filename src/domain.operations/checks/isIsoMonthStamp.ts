@@ -1,8 +1,8 @@
 import { parseISO } from 'date-fns/parseISO';
 import { withAssure } from 'type-fns';
 
-import type { IsoMonthStamp } from '@src/domain.objects/IsoTimeStamp';
-import { castInputToDate } from '@src/domain.operations/casts/castInputToDate';
+import type { IsoMonthStamp } from '@/src/domain.objects/IsoTimeStamp';
+import { castInputToDate } from '@/src/domain.operations/casts/castInputToDate';
 
 /**
  * .what = casts input to IsoMonthStamp format in UTC

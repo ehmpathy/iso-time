@@ -1,5 +1,5 @@
-import type { IsoDuration } from '@src/domain.objects/IsoDuration';
-import type { IsoDurationWords } from '@src/domain.objects/IsoDurationWords';
+import type { IsoDuration } from '@/src/domain.objects/IsoDuration';
+import type { IsoDurationWords } from '@/src/domain.objects/IsoDurationWords';
 
 /**
  * .what = converts duration shape to iso 8601 string format

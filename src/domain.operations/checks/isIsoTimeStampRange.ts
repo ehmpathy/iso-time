@@ -1,11 +1,11 @@
 import { withAssure } from 'type-fns';
 
-import type { IsoTimeStampRange } from '@src/domain.objects/IsoTimeStampRange';
-import type { castInputToDate } from '@src/domain.operations/casts/castInputToDate';
+import type { IsoTimeStampRange } from '@/src/domain.objects/IsoTimeStampRange';
+import type { castInputToDate } from '@/src/domain.operations/casts/castInputToDate';
 import {
   asIsoTimeStamp,
   isIsoTimeStamp,
-} from '@src/domain.operations/checks/isIsoTimeStamp';
+} from '@/src/domain.operations/checks/isIsoTimeStamp';
 
 /**
  * .what = casts input to IsoTimeStampRange format

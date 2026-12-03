@@ -1,7 +1,7 @@
 import type {
   IsoDateStamp,
   IsoTimeStamp,
-} from '@src/domain.objects/IsoTimeStamp';
+} from '@/src/domain.objects/IsoTimeStamp';
 
 /**
  * .what = converts stamp to milliseconds since epoch

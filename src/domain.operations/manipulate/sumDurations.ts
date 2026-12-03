@@ -1,7 +1,7 @@
-import type { IsoDuration } from '@src/domain.objects/IsoDuration';
-import type { IsoDurationShape } from '@src/domain.objects/IsoDurationShape';
-import { getDuration } from '@src/domain.operations/manipulate/getDuration';
-import { toMilliseconds } from '@src/domain.operations/manipulate/toMilliseconds';
+import type { IsoDuration } from '@/src/domain.objects/IsoDuration';
+import type { IsoDurationShape } from '@/src/domain.objects/IsoDurationShape';
+import { getDuration } from '@/src/domain.operations/manipulate/getDuration';
+import { toMilliseconds } from '@/src/domain.operations/manipulate/toMilliseconds';
 
 /**
  * .what = sums multiple iso durations into one

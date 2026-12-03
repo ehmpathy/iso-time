@@ -1,5 +1,5 @@
-import type { IsoDuration } from '@src/domain.objects/IsoDuration';
-import { toMilliseconds } from '@src/domain.operations/manipulate/toMilliseconds';
+import type { IsoDuration } from '@/src/domain.objects/IsoDuration';
+import { toMilliseconds } from '@/src/domain.operations/manipulate/toMilliseconds';
 
 /**
  * .what = pauses execution for specified duration

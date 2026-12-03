@@ -5,7 +5,7 @@ import type {
   IsoMonthFloat,
   IsoTimeFloat,
   IsoWeekdayFloat,
-} from '@src/domain.objects/IsoTimeFloat';
+} from '@/src/domain.objects/IsoTimeFloat';
 
 describe('IsoTimeFloat types', () => {
   describe('IsoTimeFloat', () => {

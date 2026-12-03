@@ -3,11 +3,11 @@ import { given, then, when } from 'test-fns';
 import {
   toMillisecondsSinceEpoch,
   toMse,
-} from '@src/domain.operations/casts/toMillisecondsSinceEpoch';
-import { asIsoDateStamp } from '@src/domain.operations/checks/isIsoDateStamp';
-import { asIsoTimeStamp } from '@src/domain.operations/checks/isIsoTimeStamp';
-import { getDuration } from '@src/domain.operations/manipulate/getDuration';
-import { toMilliseconds } from '@src/domain.operations/manipulate/toMilliseconds';
+} from '@/src/domain.operations/casts/toMillisecondsSinceEpoch';
+import { asIsoDateStamp } from '@/src/domain.operations/checks/isIsoDateStamp';
+import { asIsoTimeStamp } from '@/src/domain.operations/checks/isIsoTimeStamp';
+import { getDuration } from '@/src/domain.operations/manipulate/getDuration';
+import { toMilliseconds } from '@/src/domain.operations/manipulate/toMilliseconds';
 
 describe('toMillisecondsSinceEpoch integration', () => {
   given('iso timestamps', () => {

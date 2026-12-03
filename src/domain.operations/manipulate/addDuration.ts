@@ -1,22 +1,22 @@
 import { addMilliseconds } from 'date-fns/addMilliseconds';
 import { parseISO } from 'date-fns/parseISO';
 
-import type { IsoDuration } from '@src/domain.objects/IsoDuration';
+import type { IsoDuration } from '@/src/domain.objects/IsoDuration';
 import type {
   IsoDateStamp,
   IsoMonthStamp,
   IsoTimeStamp,
-} from '@src/domain.objects/IsoTimeStamp';
+} from '@/src/domain.objects/IsoTimeStamp';
 import {
   asIsoDateStamp,
   isIsoDateStamp,
-} from '@src/domain.operations/checks/isIsoDateStamp';
+} from '@/src/domain.operations/checks/isIsoDateStamp';
 import {
   asIsoMonthStamp,
   isIsoMonthStamp,
-} from '@src/domain.operations/checks/isIsoMonthStamp';
-import { asIsoTimeStamp } from '@src/domain.operations/checks/isIsoTimeStamp';
-import { toMilliseconds } from '@src/domain.operations/manipulate/toMilliseconds';
+} from '@/src/domain.operations/checks/isIsoMonthStamp';
+import { asIsoTimeStamp } from '@/src/domain.operations/checks/isIsoTimeStamp';
+import { toMilliseconds } from '@/src/domain.operations/manipulate/toMilliseconds';
 
 export function addDuration(
   stamp: IsoTimeStamp,

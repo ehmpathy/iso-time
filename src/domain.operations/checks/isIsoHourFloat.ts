@@ -1,8 +1,8 @@
 import { format } from 'date-fns/format';
 import { withAssure } from 'type-fns';
 
-import type { IsoHourFloat } from '@src/domain.objects/IsoTimeFloat';
-import { castInputToDate } from '@src/domain.operations/casts/castInputToDate';
+import type { IsoHourFloat } from '@/src/domain.objects/IsoTimeFloat';
+import { castInputToDate } from '@/src/domain.operations/casts/castInputToDate';
 
 /**
  * .what = casts input to IsoHourFloat format

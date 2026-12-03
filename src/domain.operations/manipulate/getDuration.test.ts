@@ -1,13 +1,13 @@
 import { given, then, when } from 'test-fns';
 
-import type { IsoTimeStampRange } from '@src/domain.objects/IsoTimeStampRange';
-import { asIsoTimeStamp } from '@src/domain.operations/checks/isIsoTimeStamp';
-import { getDuration } from '@src/domain.operations/manipulate/getDuration';
+import type { IsoTimeStampRange } from '@/src/domain.objects/IsoTimeStampRange';
+import { asIsoTimeStamp } from '@/src/domain.operations/checks/isIsoTimeStamp';
+import { getDuration } from '@/src/domain.operations/manipulate/getDuration';
 import {
   MILLISECONDS_PER_DAY,
   MILLISECONDS_PER_HOUR,
   MILLISECONDS_PER_WEEK,
-} from '@src/domain.operations/manipulate/toMilliseconds';
+} from '@/src/domain.operations/manipulate/toMilliseconds';
 
 describe('getDuration', () => {
   given('milliseconds', () => {

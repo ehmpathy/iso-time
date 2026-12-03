@@ -1,5 +1,5 @@
-import type { IsoDuration } from '@src/domain.objects/IsoDuration';
-import { asIsoDurationShape } from '@src/domain.operations/normalize/asIsoDurationShape';
+import type { IsoDuration } from '@/src/domain.objects/IsoDuration';
+import { asIsoDurationShape } from '@/src/domain.operations/normalize/asIsoDurationShape';
 
 export const DAYS_PER_WEEK = 7;
 export const HOURS_PER_DAY = 24;

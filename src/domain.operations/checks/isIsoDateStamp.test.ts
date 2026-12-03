@@ -1,7 +1,7 @@
 import {
   asIsoDateStamp,
   isIsoDateStamp,
-} from '@src/domain.operations/checks/isIsoDateStamp';
+} from '@/src/domain.operations/checks/isIsoDateStamp';
 
 describe('isIsoDateStamp', () => {
   describe('asIsoDateStamp', () => {

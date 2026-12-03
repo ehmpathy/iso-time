@@ -1,5 +1,5 @@
-import type { IsoDuration } from '@src/domain.objects/IsoDuration';
-import { asIsoDurationShape } from '@src/domain.operations/normalize/asIsoDurationShape';
+import type { IsoDuration } from '@/src/domain.objects/IsoDuration';
+import { asIsoDurationShape } from '@/src/domain.operations/normalize/asIsoDurationShape';
 
 const DURATION_ORDER = [
   'years',
