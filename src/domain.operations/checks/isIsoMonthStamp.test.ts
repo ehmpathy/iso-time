@@ -1,3 +1,4 @@
+import { asAsciiDigits } from '@/src/.test/asAsciiDigits';
 import {
   asIsoMonthStamp,
   isIsoMonthStamp,
@@ -6,7 +7,9 @@ import {
 describe('isIsoMonthStamp', () => {
   describe('asIsoMonthStamp', () => {
     it('should cast Date to IsoMonthStamp format', () => {
-      const date = new Date('2024-01-15T14:30:00Z');
+      const date = new Date(
+        asAsciiDigits('２０２４-０１-１５T１４:３０:００Z'),
+      );
       const result = asIsoMonthStamp(date);
       expect(result).toEqual('2024-01');
     });
@@ -17,7 +20,9 @@ describe('isIsoMonthStamp', () => {
     });
 
     it('should cast { mse } to IsoMonthStamp format', () => {
-      const mse = new Date('2024-01-15T14:30:00Z').getTime();
+      const mse = new Date(
+        asAsciiDigits('２０２４-０１-１５T１４:３０:００Z'),
+      ).getTime();
       const result = asIsoMonthStamp({ mse });
       expect(result).toEqual('2024-01');
     });
@@ -41,7 +46,9 @@ describe('isIsoMonthStamp', () => {
     });
 
     it('should return false for timestamp', () => {
-      expect(isIsoMonthStamp('2024-01-15T14:30:00Z')).toBe(false);
+      expect(
+        isIsoMonthStamp(asAsciiDigits('２０２４-０１-１５T１４:３０:００Z')),
+      ).toBe(false);
     });
 
     it('should return false for single digit month', () => {

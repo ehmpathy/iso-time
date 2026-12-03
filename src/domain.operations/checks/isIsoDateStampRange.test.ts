@@ -1,3 +1,4 @@
+import { asAsciiDigits } from '@/src/.test/asAsciiDigits';
 import { isIsoDateStampRange } from '@/src/domain.operations/checks/isIsoDateStampRange';
 
 describe('isIsoDateStampRange', () => {
@@ -31,8 +32,8 @@ describe('isIsoDateStampRange', () => {
   it('should return false for timestamps (not dates)', () => {
     expect(
       isIsoDateStampRange({
-        since: '2024-01-15T14:30:00Z',
-        until: '2024-01-15T16:30:00Z',
+        since: asAsciiDigits('２０２４-０１-１５T１４:３０:００Z'),
+        until: asAsciiDigits('２０２４-０１-１５T１６:３０:００Z'),
       }),
     ).toBe(false);
   });

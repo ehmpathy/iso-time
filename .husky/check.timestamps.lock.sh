@@ -17,9 +17,7 @@
 set -eu
 
 # the blob id of the declared hook (stamped by the practice on apply)
-# interim: pins iso-time's hook, which adds a test-fixture exclude (practice id f79d3e4d8d0f60612e3fa0f721d2c702d166c55e).
-# drops when ehmpathy/declapract-typescript-ehmpathy#925 ships and this repo re-upgrades
-TIMESTAMPS_LOCK_EXPECTED='348e2738f43b91f2d9b2d83a7e364b5cce8024df'
+TIMESTAMPS_LOCK_EXPECTED='f79d3e4d8d0f60612e3fa0f721d2c702d166c55e'
 
 # the hook under lock; $0 is the hook dir whether sourced by pre-commit or run direct
 TIMESTAMPS_LOCK_HOOK="$(dirname -- "$0")/check.timestamps.sh"

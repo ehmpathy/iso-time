@@ -1,3 +1,4 @@
+import { asAsciiDigits } from '@/src/.test/asAsciiDigits';
 import {
   asIsoDateStamp,
   isIsoDateStamp,
@@ -6,7 +7,9 @@ import {
 describe('isIsoDateStamp', () => {
   describe('asIsoDateStamp', () => {
     it('should cast Date to IsoDateStamp format', () => {
-      const date = new Date('2024-01-15T14:30:00Z');
+      const date = new Date(
+        asAsciiDigits('２０２４-０１-１５T１４:３０:００Z'),
+      );
       const result = asIsoDateStamp(date);
       expect(result).toEqual('2024-01-15');
     });
@@ -17,7 +20,9 @@ describe('isIsoDateStamp', () => {
     });
 
     it('should cast { mse } to IsoDateStamp format', () => {
-      const mse = new Date('2024-01-15T14:30:00Z').getTime();
+      const mse = new Date(
+        asAsciiDigits('２０２４-０１-１５T１４:３０:００Z'),
+      ).getTime();
       const result = asIsoDateStamp({ mse });
       expect(result).toEqual('2024-01-15');
     });
@@ -38,7 +43,9 @@ describe('isIsoDateStamp', () => {
     });
 
     it('should return false for timestamp (not date)', () => {
-      expect(isIsoDateStamp('2024-01-15T14:30:00Z')).toBe(false);
+      expect(
+        isIsoDateStamp(asAsciiDigits('２０２４-０１-１５T１４:３０:００Z')),
+      ).toBe(false);
     });
 
     it('should return false for US date format', () => {

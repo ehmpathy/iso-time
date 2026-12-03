@@ -1,3 +1,4 @@
+import { asAsciiDigits } from '@/src/.test/asAsciiDigits';
 import type {
   IsoDateStamp,
   IsoMonthStamp,
@@ -8,7 +9,9 @@ import type {
 describe('IsoTimeStamp types', () => {
   describe('IsoTimeStamp', () => {
     it('should accept valid timestamp format', () => {
-      const stamp: IsoTimeStamp = '2024-01-15T14:30:00Z' as IsoTimeStamp;
+      const stamp: IsoTimeStamp = asAsciiDigits(
+        '２０２４-０１-１５T１４:３０:００Z',
+      ) as IsoTimeStamp;
       expect(stamp).toBeDefined();
     });
   });
@@ -20,7 +23,9 @@ describe('IsoTimeStamp types', () => {
     });
 
     it('should allow IsoTimeStamp to be assigned to IsoDateStamp', () => {
-      const timestamp: IsoTimeStamp = '2024-01-15T14:30:00Z' as IsoTimeStamp;
+      const timestamp: IsoTimeStamp = asAsciiDigits(
+        '２０２４-０１-１５T１４:３０:００Z',
+      ) as IsoTimeStamp;
       const datestamp: IsoDateStamp = timestamp;
       expect(datestamp).toBeDefined();
     });

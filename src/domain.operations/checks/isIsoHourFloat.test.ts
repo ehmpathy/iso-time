@@ -1,3 +1,4 @@
+import { asAsciiDigits } from '@/src/.test/asAsciiDigits';
 import { isIsoHourFloat } from '@/src/domain.operations/checks/isIsoHourFloat';
 
 describe('isIsoHourFloat', () => {
@@ -26,7 +27,7 @@ describe('isIsoHourFloat', () => {
   });
 
   it('should return false for full time', () => {
-    expect(isIsoHourFloat('14:30:00')).toBe(false);
+    expect(isIsoHourFloat(asAsciiDigits('１４:３０:００'))).toBe(false);
   });
 
   it('should return false for invalid string', () => {

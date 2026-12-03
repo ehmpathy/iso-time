@@ -1,5 +1,6 @@
 import { given, then, when } from 'test-fns';
 
+import { asAsciiDigits } from '@/src/.test/asAsciiDigits';
 import {
   toMillisecondsSinceEpoch,
   toMse,
@@ -12,8 +13,12 @@ import { toMilliseconds } from '@/src/domain.operations/manipulate/toMillisecond
 describe('toMillisecondsSinceEpoch integration', () => {
   given('iso timestamps', () => {
     when('converting to mse and comparing', () => {
-      const earlier = asIsoTimeStamp('2024-06-15T10:00:00Z');
-      const later = asIsoTimeStamp('2024-06-15T12:30:00Z');
+      const earlier = asIsoTimeStamp(
+        asAsciiDigits('２０２４-０６-１５T１０:００:００Z'),
+      );
+      const later = asIsoTimeStamp(
+        asAsciiDigits('２０２４-０６-１５T１２:３０:００Z'),
+      );
 
       then('later should have higher mse than earlier', () => {
         expect(toMse(later)).toBeGreaterThan(toMse(earlier));
@@ -36,7 +41,9 @@ describe('toMillisecondsSinceEpoch integration', () => {
 
       then('should convert to midnight UTC milliseconds', () => {
         const mse = toMillisecondsSinceEpoch(date);
-        const expected = new Date('2024-06-15T00:00:00Z').getTime();
+        const expected = new Date(
+          asAsciiDigits('２０２４-０６-１５T００:００:００Z'),
+        ).getTime();
         expect(mse).toEqual(expected);
       });
     });
@@ -44,7 +51,9 @@ describe('toMillisecondsSinceEpoch integration', () => {
 
   given('epoch reference point', () => {
     when('converting unix epoch', () => {
-      const epoch = asIsoTimeStamp('1970-01-01T00:00:00Z');
+      const epoch = asIsoTimeStamp(
+        asAsciiDigits('１９７０-０１-０１T００:００:００Z'),
+      );
 
       then('should return 0', () => {
         expect(toMse(epoch)).toEqual(0);
@@ -52,7 +61,9 @@ describe('toMillisecondsSinceEpoch integration', () => {
     });
 
     when('converting one day after epoch', () => {
-      const oneDayAfter = asIsoTimeStamp('1970-01-02T00:00:00Z');
+      const oneDayAfter = asIsoTimeStamp(
+        asAsciiDigits('１９７０-０１-０２T００:００:００Z'),
+      );
 
       then('should return 86400000 (24 * 60 * 60 * 1000)', () => {
         expect(toMse(oneDayAfter)).toEqual(86400000);
@@ -62,7 +73,9 @@ describe('toMillisecondsSinceEpoch integration', () => {
 
   given('round trip conversion', () => {
     when('converting timestamp to mse and back', () => {
-      const original = asIsoTimeStamp('2024-06-15T10:30:45Z');
+      const original = asIsoTimeStamp(
+        asAsciiDigits('２０２４-０６-１５T１０:３０:４５Z'),
+      );
 
       then('should preserve the timestamp', () => {
         const mse = toMse(original);

@@ -1,3 +1,4 @@
+import { asAsciiDigits } from '@/src/.test/asAsciiDigits';
 import type {
   IsoDayFloat,
   IsoHourFloat,
@@ -10,7 +11,9 @@ import type {
 describe('IsoTimeFloat types', () => {
   describe('IsoTimeFloat', () => {
     it('should accept valid time format HH:mm:ss', () => {
-      const time: IsoTimeFloat = '14:30:00' as IsoTimeFloat;
+      const time: IsoTimeFloat = asAsciiDigits(
+        '１４:３０:００',
+      ) as IsoTimeFloat;
       expect(time).toBeDefined();
     });
   });

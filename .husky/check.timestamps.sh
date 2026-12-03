@@ -160,13 +160,6 @@ while IFS= read -r file; do
   # skip empty lines
   [ -n "$file" ] || continue
 
-  # interim exclude: iso-time's test fixtures are synthetic iso stamps, the inputs its validators assert on.
-  # scope: test files under src/ and blackbox/ only; readmes, docs, and prod code still scan.
-  # drops when ehmpathy/declapract-typescript-ehmpathy#925 ships a fixture carve-out and this repo re-upgrades
-  case "$file" in
-    src/*.test.ts|blackbox/*.test.ts) continue ;;
-  esac
-
   # read the staged blob; fail loud if git cannot read it
   # (git's own stderr flows straight to the terminal, never into the scanned content)
   content=$(git show ":$file") || timestamps_malfunction what='read the staged blob' file="$file"

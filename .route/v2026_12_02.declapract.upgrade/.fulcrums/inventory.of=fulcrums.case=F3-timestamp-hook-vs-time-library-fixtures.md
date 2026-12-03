@@ -33,7 +33,15 @@ a: clean to revert (one commit, test-only), but large (~135 literals), and every
 
 director ruled b: upstream issue ehmpathy/declapract-typescript-ehmpathy#925. interim: a hook exclude scoped to `src/*.test.ts` and `blackbox/*.test.ts`, lock re-pinned, both cite #925 and drop when it ships.
 
-## found after the verdict — owed to the director
+## verdict, amended
+
+director, after the upstream brief surfaced: switch to `asAsciiDigits` now, drop the exclude, keep #925. landed:
+
+- `src/.test/asAsciiDigits.ts` mirrors upstream's helper, plus a template-literal return type, so a respelled fixture keeps its literal type (proven by a bite test: a wrong literal assignment in a checked file went red, `TS2322`)
+- 126 clock literals respelled fullwidth (108 in 19 `src` test files, 18 in the blackbox), via repo skill `rhx set.fixture.clocks.fullwidth`
+- `.husky/check.timestamps.sh` and its lock back to the practice's bytes (`f79d3e4…`)
+
+## found after the first verdict
 
 upstream already rules on this, in `.agent/repo=.this/role=any/briefs/rule.forbid.timestamp-hook-exemptions.md` at `42248c5`:
 
