@@ -35,7 +35,11 @@ director ruled b: upstream issue ehmpathy/declapract-typescript-ehmpathy#925. in
 
 ## verdict, final
 
-the commander, on ehmpathy/iso-time#56 (`discussion_r4784786631`): `asAsciiDigits` is overkill; iso-time is a time domain repo, so the timestamp guard is exempt here. landed: `.husky/check.timestamps.sh`, its lock, and their pre-commit lines removed; fixtures back to plain ascii (byte-identical to `ad86f54`); helper and respell skill removed; exemption chartered in `.agent/repo=.this/role=any/briefs/rule.forbid.husky-timestamp-guard.md`.
+the commander, on ehmpathy/iso-time#56: `asAsciiDigits` is overkill (`discussion_r4784786631`); the guard is scoped, not removed: skip `src` and tests, enforce route files and all else (`discussion_r4785548924`). landed: hook and lock restored from the practice copy, plus one `case` skip `src/*|*.test.ts`, lock re-pinned to the scoped hook; fixtures plain ascii (byte-identical to `ad86f54`); exemption and its scope chartered in `.agent/repo=.this/role=any/briefs/rule.require.husky-timestamp-guard-scope.md`.
+
+## verdict, superseded by the scope
+
+full removal of the guard (`f5508f2`), the first read of `discussion_r4784786631`.
 
 ## verdict, superseded
 

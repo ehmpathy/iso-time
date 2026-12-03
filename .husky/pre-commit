@@ -7,6 +7,8 @@ fi
 
 . "$(dirname -- "$0")/check.yalc.sh"
 
-# no timestamp check here: iso-time is a time domain repo; see .agent/repo=.this/role=any/briefs/rule.forbid.husky-timestamp-guard.md
+. "$(dirname -- "$0")/check.timestamps.lock.sh"
+
+. "$(dirname -- "$0")/check.timestamps.sh"
 
 . "$(dirname -- "$0")/check.secrets.sh"
