@@ -1,8 +1,8 @@
 import { format } from 'date-fns/format';
 import { withAssure } from 'type-fns';
 
-import type { IsoWeekdayFloat } from '@src/domain.objects/IsoTimeFloat';
-import { castInputToDate } from '@src/domain.operations/casts/castInputToDate';
+import type { IsoWeekdayFloat } from '@/src/domain.objects/IsoTimeFloat';
+import { castInputToDate } from '@/src/domain.operations/casts/castInputToDate';
 
 /**
  * .what = casts input to IsoWeekdayFloat format

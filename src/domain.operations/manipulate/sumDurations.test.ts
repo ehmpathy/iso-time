@@ -1,6 +1,6 @@
 import { given, then, when } from 'test-fns';
 
-import { sumDurations } from '@src/domain.operations/manipulate/sumDurations';
+import { sumDurations } from '@/src/domain.operations/manipulate/sumDurations';
 
 describe('sumDurations', () => {
   given('spread syntax', () => {

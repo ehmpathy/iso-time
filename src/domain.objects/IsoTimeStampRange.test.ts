@@ -1,11 +1,11 @@
 import type {
   IsoDateStamp,
   IsoTimeStamp,
-} from '@src/domain.objects/IsoTimeStamp';
+} from '@/src/domain.objects/IsoTimeStamp';
 import type {
   IsoDateStampRange,
   IsoTimeStampRange,
-} from '@src/domain.objects/IsoTimeStampRange';
+} from '@/src/domain.objects/IsoTimeStampRange';
 
 describe('IsoTimeStampRange types', () => {
   describe('IsoTimeStampRange', () => {

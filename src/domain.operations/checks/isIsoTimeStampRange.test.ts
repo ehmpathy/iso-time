@@ -1,4 +1,4 @@
-import { isIsoTimeStampRange } from '@src/domain.operations/checks/isIsoTimeStampRange';
+import { isIsoTimeStampRange } from '@/src/domain.operations/checks/isIsoTimeStampRange';
 
 describe('isIsoTimeStampRange', () => {
   it('should return true for valid range', () => {

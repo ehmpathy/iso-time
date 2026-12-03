@@ -1,4 +1,4 @@
-import { isIsoMonthFloat } from '@src/domain.operations/checks/isIsoMonthFloat';
+import { isIsoMonthFloat } from '@/src/domain.operations/checks/isIsoMonthFloat';
 
 describe('isIsoMonthFloat', () => {
   it('should return true for month 01', () => {

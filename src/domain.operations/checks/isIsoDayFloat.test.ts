@@ -1,4 +1,4 @@
-import { isIsoDayFloat } from '@src/domain.operations/checks/isIsoDayFloat';
+import { isIsoDayFloat } from '@/src/domain.operations/checks/isIsoDayFloat';
 
 describe('isIsoDayFloat', () => {
   it('should return true for day 01', () => {

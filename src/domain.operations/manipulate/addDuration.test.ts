@@ -3,16 +3,16 @@ import { given, then } from 'test-fns';
 import type {
   IsoDateStamp,
   IsoTimeStamp,
-} from '@src/domain.objects/IsoTimeStamp';
+} from '@/src/domain.objects/IsoTimeStamp';
 import {
   asIsoDateStamp,
   isIsoDateStamp,
-} from '@src/domain.operations/checks/isIsoDateStamp';
+} from '@/src/domain.operations/checks/isIsoDateStamp';
 import {
   asIsoTimeStamp,
   isIsoTimeStamp,
-} from '@src/domain.operations/checks/isIsoTimeStamp';
-import { addDuration } from '@src/domain.operations/manipulate/addDuration';
+} from '@/src/domain.operations/checks/isIsoTimeStamp';
+import { addDuration } from '@/src/domain.operations/manipulate/addDuration';
 
 describe('addDuration', () => {
   given('an IsoTimeStamp', () => {

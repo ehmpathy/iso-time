@@ -1,4 +1,4 @@
-import { isIsoTimeFloat } from '@src/domain.operations/checks/isIsoTimeFloat';
+import { isIsoTimeFloat } from '@/src/domain.operations/checks/isIsoTimeFloat';
 
 describe('isIsoTimeFloat', () => {
   it('should return true for valid time format', () => {

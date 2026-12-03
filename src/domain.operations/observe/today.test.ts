@@ -1,5 +1,5 @@
-import { isIsoDateStamp } from '@src/domain.operations/checks/isIsoDateStamp';
-import { today } from '@src/domain.operations/observe/today';
+import { isIsoDateStamp } from '@/src/domain.operations/checks/isIsoDateStamp';
+import { today } from '@/src/domain.operations/observe/today';
 
 describe('today', () => {
   it('should return a valid IsoDateStamp', () => {

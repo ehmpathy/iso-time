@@ -1,5 +1,5 @@
-import type { IsoDuration } from '@src/domain.objects/IsoDuration';
-import { asDurationInWords } from '@src/domain.operations/manipulate/asDurationInWords';
+import type { IsoDuration } from '@/src/domain.objects/IsoDuration';
+import { asDurationInWords } from '@/src/domain.operations/manipulate/asDurationInWords';
 
 describe('asDurationInWords', () => {
   const cases: { input: IsoDuration; output: string }[] = [

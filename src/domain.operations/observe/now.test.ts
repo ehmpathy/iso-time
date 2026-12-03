@@ -1,5 +1,5 @@
-import { isIsoTimeStamp } from '@src/domain.operations/checks/isIsoTimeStamp';
-import { now } from '@src/domain.operations/observe/now';
+import { isIsoTimeStamp } from '@/src/domain.operations/checks/isIsoTimeStamp';
+import { now } from '@/src/domain.operations/observe/now';
 
 describe('now', () => {
   it('should return a valid IsoTimeStamp', () => {

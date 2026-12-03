@@ -1,7 +1,7 @@
 import {
   asIsoYearStamp,
   isIsoYearStamp,
-} from '@src/domain.operations/checks/isIsoYearStamp';
+} from '@/src/domain.operations/checks/isIsoYearStamp';
 
 describe('isIsoYearStamp', () => {
   describe('asIsoYearStamp', () => {

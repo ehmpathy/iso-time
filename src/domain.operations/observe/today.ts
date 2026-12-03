@@ -1,5 +1,5 @@
-import type { IsoDateStamp } from '@src/domain.objects/IsoTimeStamp';
-import { asIsoDateStamp } from '@src/domain.operations/checks/isIsoDateStamp';
+import type { IsoDateStamp } from '@/src/domain.objects/IsoTimeStamp';
+import { asIsoDateStamp } from '@/src/domain.operations/checks/isIsoDateStamp';
 
 /**
  * .what = returns current UTC date

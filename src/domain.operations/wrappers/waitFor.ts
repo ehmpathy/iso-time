@@ -1,9 +1,9 @@
 import { HelpfulError } from 'helpful-errors';
 import { isNotUndefined, type NotUndefined } from 'type-fns';
 
-import type { IsoDuration } from '@src/domain.objects/IsoDuration';
-import { toMilliseconds } from '@src/domain.operations/manipulate/toMilliseconds';
-import { sleep } from '@src/domain.operations/utils/sleep';
+import type { IsoDuration } from '@/src/domain.objects/IsoDuration';
+import { toMilliseconds } from '@/src/domain.operations/manipulate/toMilliseconds';
+import { sleep } from '@/src/domain.operations/utils/sleep';
 
 const DEFAULT_TIMEOUT: IsoDuration = { seconds: 60 };
 const DEFAULT_INTERVAL: IsoDuration = { seconds: 10 };

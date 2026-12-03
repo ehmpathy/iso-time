@@ -3,7 +3,7 @@ import type { AsOfGlossary } from 'domain-glossaries';
 import type {
   IsoDateStamp,
   IsoTimeStamp,
-} from '@src/domain.objects/IsoTimeStamp';
+} from '@/src/domain.objects/IsoTimeStamp';
 
 /**
  * .what = time range with since/until bounds

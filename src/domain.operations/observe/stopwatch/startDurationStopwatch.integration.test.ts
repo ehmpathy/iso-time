@@ -1,8 +1,8 @@
 import type { LogLevel } from 'simple-log-methods';
 import { given, then, when } from 'test-fns';
 
-import { startDurationStopwatch } from '@src/domain.operations/observe/stopwatch/startDurationStopwatch';
-import { sleep } from '@src/domain.operations/utils/sleep';
+import { startDurationStopwatch } from '@/src/domain.operations/observe/stopwatch/startDurationStopwatch';
+import { sleep } from '@/src/domain.operations/utils/sleep';
 
 describe('startDurationStopwatch integration', () => {
   given('a stopwatch for timing operations', () => {

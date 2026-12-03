@@ -1,4 +1,4 @@
-import { isIsoHourFloat } from '@src/domain.operations/checks/isIsoHourFloat';
+import { isIsoHourFloat } from '@/src/domain.operations/checks/isIsoHourFloat';
 
 describe('isIsoHourFloat', () => {
   it('should return true for hour 00', () => {

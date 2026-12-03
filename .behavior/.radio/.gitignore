@@ -1,0 +1,2 @@
+# radio records are local delivery ledgers; each delivered task lives on as its gh issue
+record.*.json
