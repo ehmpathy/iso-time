@@ -1,0 +1,19 @@
+{
+  "key": "b7c54c4daa2795c7",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "declapract-typescript-ehmpathy"
+  },
+  "exid": null,
+  "title": "husky: check.timestamps must admit synthetic fixtures in a time-domain repo",
+  "description": "# 🌙 dream: timestamp hook must admit synthetic fixtures in a time-domain repo\n\n- kind: reseed\n- owner: ehmpathy/declapract-typescript-ehmpathy (practice `husky`, `check.timestamps.sh`)\n- caught 2026-12-03\n\n## .the cue that fired\n\niso-time's upgrade commit was refused: `timestamps are forbidden in tracked files … blackbox/iso-time.acceptance.test.ts:53`, on `asIsoTimeStamp('[timestamp]')`.\n\n## .the gap, precisely\n\nthe hook guards a privacy leak: a real commit or run time in a tracked file. it cannot tell a leak from a synthetic fixture, and it bans exemptions. in a time library the fixtures are the domain: iso-time has ~120 clock literals across 18 test files, 17 in its blackbox suite, and 12 in its readme, each an exact input its validators assert on. no edit to one of those files can commit now. the declared cure, a clock built from parts at runtime, hides the string shape a validator test exists to show.\n\n## .the shape of the fix\n\nlet a repo declare that it is a time domain (a `declapract.use.yml` variable, or a practice-owned list of fixture globs). under it, the hook skips string literals in `*.test.ts` and fenced code in readmes; zero exemptions stay everywhere else. clamp: an iso-time-shaped fixture repo commits a test edit green; a real stamp in a log or yield still halts.\n\n## .why it is not done in this round\n\nthe fix lives in another repo and reverses a decision its author recorded on purpose; a director must weigh it. fulcrum F3.",
+  "status": null,
+  "via": "gh.issues",
+  "auth": "as-human",
+  "idem": null,
+  "heldSeq": 1,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "deliveredExid": "925"
+}

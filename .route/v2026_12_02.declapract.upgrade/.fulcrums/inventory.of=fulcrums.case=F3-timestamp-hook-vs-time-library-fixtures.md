@@ -31,4 +31,15 @@ a: clean to revert (one commit, test-only), but large (~135 literals), and every
 
 ## verdict
 
-awaits director.
+director ruled b: upstream issue ehmpathy/declapract-typescript-ehmpathy#925. interim: a hook exclude scoped to `src/*.test.ts` and `blackbox/*.test.ts`, lock re-pinned, both cite #925 and drop when it ships.
+
+## found after the verdict — owed to the director
+
+upstream already rules on this, in `.agent/repo=.this/role=any/briefs/rule.forbid.timestamp-hook-exemptions.md` at `42248c5`:
+
+- any exemption to the hook = blocker; an edit to the lock to let a changed hook through = blocker
+- its sanctioned fixture cure, absent from the hook's header and so unseen at the fork: spell a fixture's digits fullwidth, restore them at runtime (`src/practices/husky/.test/asAsciiDigits.ts`)
+
+so option a had a third form (fullwidth digits, not parts), and #925 will likely close in its favor. if it does, the interim exclude never drops on its own: the exit is iso-time's adoption of `asAsciiDigits` over ~135 literals. a director may prefer that now over the exclude. rework: clean (test-only), large.
+
+also open upstream: #758, the hook scans only the stamps a commit adds. it would have let this commit through (import-only test edits add no stamp). if #758 ships before #925 is ruled, the exclude can drop at the next re-upgrade with no fixture rewrite; the literals bite again only on an edit that adds one.
