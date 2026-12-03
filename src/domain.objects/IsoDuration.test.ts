@@ -1,5 +1,3 @@
-import { asAsciiDigits } from '@/src/.test/asAsciiDigits';
-
 import type {
   IsoDuration,
   IsoDurationShape,
@@ -131,9 +129,7 @@ describe('IsoDuration type', () => {
       // @ts-expect-error - empty string
       const f: IsoDuration = '';
       // @ts-expect-error - iso timestamp instead of duration
-      const g: IsoDuration = asAsciiDigits(
-        '２０２４-０１-１５T１０:３０:００Z',
-      );
+      const g: IsoDuration = '2024-01-15T10:30:00Z';
       expect([a, b, c, d, e, f, g]).toBeDefined();
     });
   });

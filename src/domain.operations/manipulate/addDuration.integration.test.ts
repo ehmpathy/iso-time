@@ -1,6 +1,5 @@
 import { given, then, when } from 'test-fns';
 
-import { asAsciiDigits } from '@/src/.test/asAsciiDigits';
 import { asIsoDateStamp } from '@/src/domain.operations/checks/isIsoDateStamp';
 import { asIsoTimeStamp } from '@/src/domain.operations/checks/isIsoTimeStamp';
 import { addDuration } from '@/src/domain.operations/manipulate/addDuration';
@@ -10,9 +9,7 @@ import { subDuration } from '@/src/domain.operations/manipulate/subDuration';
 describe('addDuration integration', () => {
   given('a timestamp and duration workflow', () => {
     when('adding and then subtracting the same duration', () => {
-      const original = asIsoTimeStamp(
-        asAsciiDigits('２０２４-０６-１５T１０:３０:００Z'),
-      );
+      const original = asIsoTimeStamp('2024-06-15T10:30:00Z');
       const duration = { hours: 5, minutes: 30 };
 
       then('should return to the original timestamp', () => {
@@ -23,12 +20,8 @@ describe('addDuration integration', () => {
     });
 
     when('computing duration between two stamps', () => {
-      const start = asIsoTimeStamp(
-        asAsciiDigits('２０２４-０６-１５T１０:００:００Z'),
-      );
-      const end = asIsoTimeStamp(
-        asAsciiDigits('２０２４-０６-１５T１２:３０:００Z'),
-      );
+      const start = asIsoTimeStamp('2024-06-15T10:00:00Z');
+      const end = asIsoTimeStamp('2024-06-15T12:30:00Z');
 
       then('should match the expected duration', () => {
         const duration = getDuration({
@@ -71,18 +64,14 @@ describe('addDuration integration', () => {
 
   given('chained duration operations', () => {
     when('adding multiple durations sequentially', () => {
-      const start = asIsoTimeStamp(
-        asAsciiDigits('２０２４-０１-０１T００:００:００Z'),
-      );
+      const start = asIsoTimeStamp('2024-01-01T00:00:00Z');
 
       then('should accumulate correctly', () => {
         const step1 = addDuration(start, { days: 1 });
         const step2 = addDuration(step1, { hours: 12 });
         const step3 = addDuration(step2, { minutes: 30 });
 
-        expect(step3).toEqual(
-          asAsciiDigits('２０２４-０１-０２T１２:３０:００Z'),
-        );
+        expect(step3).toEqual('2024-01-02T12:30:00Z');
       });
     });
   });

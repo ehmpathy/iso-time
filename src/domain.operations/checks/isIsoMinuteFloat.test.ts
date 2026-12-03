@@ -1,4 +1,3 @@
-import { asAsciiDigits } from '@/src/.test/asAsciiDigits';
 import { isIsoMinuteFloat } from '@/src/domain.operations/checks/isIsoMinuteFloat';
 
 describe('isIsoMinuteFloat', () => {
@@ -27,7 +26,7 @@ describe('isIsoMinuteFloat', () => {
   });
 
   it('should return false for full time', () => {
-    expect(isIsoMinuteFloat(asAsciiDigits('１４:３０:００'))).toBe(false);
+    expect(isIsoMinuteFloat('14:30:00')).toBe(false);
   });
 
   it('should return false for invalid string', () => {

@@ -1,6 +1,5 @@
 import { given, then } from 'test-fns';
 
-import { asAsciiDigits } from '@/src/.test/asAsciiDigits';
 import type {
   IsoDateStamp,
   IsoTimeStamp,
@@ -18,30 +17,20 @@ import { addDuration } from '@/src/domain.operations/manipulate/addDuration';
 describe('addDuration', () => {
   given('an IsoTimeStamp', () => {
     then('it should add hours correctly', () => {
-      const before: IsoTimeStamp = asIsoTimeStamp(
-        asAsciiDigits('２０２４-０１-１５T１４:３０:００Z'),
-      );
+      const before: IsoTimeStamp = asIsoTimeStamp('2024-01-15T14:30:00Z');
       const after = addDuration(before, { hours: 2 });
-      expect(after).toEqual(
-        asAsciiDigits('２０２４-０１-１５T１６:３０:００Z'),
-      );
+      expect(after).toEqual('2024-01-15T16:30:00Z');
       expect(isIsoTimeStamp(after)).toBe(true);
     });
 
     then('it should add days correctly', () => {
-      const before: IsoTimeStamp = asIsoTimeStamp(
-        asAsciiDigits('２０２４-０１-３１T１２:００:００Z'),
-      );
+      const before: IsoTimeStamp = asIsoTimeStamp('2024-01-31T12:00:00Z');
       const after = addDuration(before, { days: 1 });
-      expect(after).toEqual(
-        asAsciiDigits('２０２４-０２-０１T１２:００:００Z'),
-      );
+      expect(after).toEqual('2024-02-01T12:00:00Z');
     });
 
     then('it should still be assignable to IsoTimeStamp', () => {
-      const before: IsoTimeStamp = asIsoTimeStamp(
-        asAsciiDigits('２０２４-０１-１５T１４:３０:００Z'),
-      );
+      const before: IsoTimeStamp = asIsoTimeStamp('2024-01-15T14:30:00Z');
       const after: IsoTimeStamp = addDuration(before, { hours: 2 });
       expect(isIsoTimeStamp(after)).toBe(true);
     });
@@ -76,18 +65,14 @@ describe('addDuration', () => {
 
   given('years and months in duration', () => {
     then('it should add years correctly (approximate)', () => {
-      const before: IsoTimeStamp = asIsoTimeStamp(
-        asAsciiDigits('２０２４-０１-０１T００:００:００Z'),
-      );
+      const before: IsoTimeStamp = asIsoTimeStamp('2024-01-01T00:00:00Z');
       const after = addDuration(before, { years: 1 });
       // 365.25 days = approximately 1 year
       expect(isIsoTimeStamp(after)).toBe(true);
     });
 
     then('it should add months correctly (approximate)', () => {
-      const before: IsoTimeStamp = asIsoTimeStamp(
-        asAsciiDigits('２０２４-０１-０１T００:００:００Z'),
-      );
+      const before: IsoTimeStamp = asIsoTimeStamp('2024-01-01T00:00:00Z');
       const after = addDuration(before, { months: 1 });
       // 30.44 days = approximately 1 month
       expect(isIsoTimeStamp(after)).toBe(true);

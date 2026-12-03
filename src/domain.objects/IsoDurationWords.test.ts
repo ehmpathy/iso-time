@@ -1,5 +1,3 @@
-import { asAsciiDigits } from '@/src/.test/asAsciiDigits';
-
 import type { IsoDurationWords } from './IsoDurationWords';
 
 describe('IsoDurationWords type', () => {
@@ -64,9 +62,7 @@ describe('IsoDurationWords type', () => {
       // @ts-expect-error - empty string
       const f: IsoDurationWords = '';
       // @ts-expect-error - iso timestamp instead of duration
-      const g: IsoDurationWords = asAsciiDigits(
-        '２０２４-０１-１５T１０:３０:００Z',
-      );
+      const g: IsoDurationWords = '2024-01-15T10:30:00Z';
       // note: 'P-1D' is accepted by template literal (${number} allows negatives)
       // but runtime validation should reject it
       expect([a, b, c, d, e, f, g]).toBeDefined();

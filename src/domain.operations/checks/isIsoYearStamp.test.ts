@@ -1,4 +1,3 @@
-import { asAsciiDigits } from '@/src/.test/asAsciiDigits';
 import {
   asIsoYearStamp,
   isIsoYearStamp,
@@ -7,9 +6,7 @@ import {
 describe('isIsoYearStamp', () => {
   describe('asIsoYearStamp', () => {
     it('should cast Date to IsoYearStamp format', () => {
-      const date = new Date(
-        asAsciiDigits('２０２４-０１-１５T１４:３０:００Z'),
-      );
+      const date = new Date('2024-01-15T14:30:00Z');
       const result = asIsoYearStamp(date);
       expect(result).toEqual('2024');
     });
@@ -20,9 +17,7 @@ describe('isIsoYearStamp', () => {
     });
 
     it('should cast { mse } to IsoYearStamp format', () => {
-      const mse = new Date(
-        asAsciiDigits('２０２４-０１-１５T１４:３０:００Z'),
-      ).getTime();
+      const mse = new Date('2024-01-15T14:30:00Z').getTime();
       const result = asIsoYearStamp({ mse });
       expect(result).toEqual('2024');
     });
@@ -54,9 +49,7 @@ describe('isIsoYearStamp', () => {
     });
 
     it('should return false for timestamp', () => {
-      expect(
-        isIsoYearStamp(asAsciiDigits('２０２４-０１-１５T１４:３０:００Z')),
-      ).toBe(false);
+      expect(isIsoYearStamp('2024-01-15T14:30:00Z')).toBe(false);
     });
 
     it('should return false for 2 digit year', () => {

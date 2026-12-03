@@ -33,7 +33,11 @@ a: clean to revert (one commit, test-only), but large (~135 literals), and every
 
 director ruled b: upstream issue ehmpathy/declapract-typescript-ehmpathy#925. interim: a hook exclude scoped to `src/*.test.ts` and `blackbox/*.test.ts`, lock re-pinned, both cite #925 and drop when it ships.
 
-## verdict, amended
+## verdict, final
+
+the commander, on ehmpathy/iso-time#56 (`discussion_r4784786631`): `asAsciiDigits` is overkill; iso-time is a time domain repo, so the timestamp guard is exempt here. landed: `.husky/check.timestamps.sh`, its lock, and their pre-commit lines removed; fixtures back to plain ascii (byte-identical to `ad86f54`); helper and respell skill removed; exemption chartered in `.agent/repo=.this/role=any/briefs/rule.forbid.husky-timestamp-guard.md`.
+
+## verdict, superseded
 
 director, after the upstream brief surfaced: switch to `asAsciiDigits` now, drop the exclude, keep #925. landed:
 

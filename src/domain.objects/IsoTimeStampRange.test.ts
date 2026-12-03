@@ -1,4 +1,3 @@
-import { asAsciiDigits } from '@/src/.test/asAsciiDigits';
 import type {
   IsoDateStamp,
   IsoTimeStamp,
@@ -12,20 +11,12 @@ describe('IsoTimeStampRange types', () => {
   describe('IsoTimeStampRange', () => {
     it('should accept valid timestamp range', () => {
       const range: IsoTimeStampRange = {
-        since: asAsciiDigits(
-          '２０２４-０１-１５T１４:３０:００Z',
-        ) as IsoTimeStamp,
-        until: asAsciiDigits(
-          '２０２４-０１-１５T１６:３０:００Z',
-        ) as IsoTimeStamp,
+        since: '2024-01-15T14:30:00Z' as IsoTimeStamp,
+        until: '2024-01-15T16:30:00Z' as IsoTimeStamp,
       };
       expect(range).toBeDefined();
-      expect(range.since).toBe(
-        asAsciiDigits('２０２４-０１-１５T１４:３０:００Z'),
-      );
-      expect(range.until).toBe(
-        asAsciiDigits('２０２４-０１-１５T１６:３０:００Z'),
-      );
+      expect(range.since).toBe('2024-01-15T14:30:00Z');
+      expect(range.until).toBe('2024-01-15T16:30:00Z');
     });
   });
 
@@ -42,12 +33,8 @@ describe('IsoTimeStampRange types', () => {
 
     it('should allow IsoTimeStampRange to be assigned to IsoDateStampRange', () => {
       const timestampRange: IsoTimeStampRange = {
-        since: asAsciiDigits(
-          '２０２４-０１-１５T１４:３０:００Z',
-        ) as IsoTimeStamp,
-        until: asAsciiDigits(
-          '２０２４-０１-１５T１６:３０:００Z',
-        ) as IsoTimeStamp,
+        since: '2024-01-15T14:30:00Z' as IsoTimeStamp,
+        until: '2024-01-15T16:30:00Z' as IsoTimeStamp,
       };
       const dateRange: IsoDateStampRange = timestampRange;
       expect(dateRange).toBeDefined();

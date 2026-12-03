@@ -1,6 +1,5 @@
 import { given, then, when } from 'test-fns';
 
-import { asAsciiDigits } from '@/src/.test/asAsciiDigits';
 import type { IsoTimeStampRange } from '@/src/domain.objects/IsoTimeStampRange';
 import { asIsoTimeStamp } from '@/src/domain.operations/checks/isIsoTimeStamp';
 import { getDuration } from '@/src/domain.operations/manipulate/getDuration';
@@ -80,12 +79,8 @@ describe('getDuration', () => {
     when('has parts of each time unit', () => {
       then('it should accurately define the duration', () => {
         const range: IsoTimeStampRange = {
-          since: asIsoTimeStamp(
-            asAsciiDigits('２０２４-０９-０９T１３:０８:２１Z'),
-          ),
-          until: asIsoTimeStamp(
-            asAsciiDigits('２０２４-０９-１７T１５:５３:３１Z'),
-          ),
+          since: asIsoTimeStamp('2024-09-09T13:08:21Z'),
+          until: asIsoTimeStamp('2024-09-17T15:53:31Z'),
         };
         const duration = getDuration({ of: { range } });
         expect(duration).toEqual({
@@ -103,12 +98,8 @@ describe('getDuration', () => {
     when('asked to define it in seconds', () => {
       then('it should accurately define the duration', () => {
         const range: IsoTimeStampRange = {
-          since: asIsoTimeStamp(
-            asAsciiDigits('２０２４-０９-０９T１３:０８:２１Z'),
-          ),
-          until: asIsoTimeStamp(
-            asAsciiDigits('２０２４-０９-１７T１５:５３:３１Z'),
-          ),
+          since: asIsoTimeStamp('2024-09-09T13:08:21Z'),
+          until: asIsoTimeStamp('2024-09-17T15:53:31Z'),
         };
         const duration = getDuration({
           of: { range },
@@ -122,12 +113,8 @@ describe('getDuration', () => {
     when('asked to define it in minutes', () => {
       then('it should accurately define the duration', () => {
         const range: IsoTimeStampRange = {
-          since: asIsoTimeStamp(
-            asAsciiDigits('２０２４-０９-０９T１３:０８:２１Z'),
-          ),
-          until: asIsoTimeStamp(
-            asAsciiDigits('２０２４-０９-１７T１５:５３:３１Z'),
-          ),
+          since: asIsoTimeStamp('2024-09-09T13:08:21Z'),
+          until: asIsoTimeStamp('2024-09-17T15:53:31Z'),
         };
         const duration = getDuration({
           of: { range },

@@ -1,6 +1,5 @@
 import { given, then } from 'test-fns';
 
-import { asAsciiDigits } from '@/src/.test/asAsciiDigits';
 import type {
   IsoDateStamp,
   IsoTimeStamp,
@@ -18,30 +17,20 @@ import { subDuration } from '@/src/domain.operations/manipulate/subDuration';
 describe('subDuration', () => {
   given('an IsoTimeStamp', () => {
     then('it should subtract hours correctly', () => {
-      const before: IsoTimeStamp = asIsoTimeStamp(
-        asAsciiDigits('２０２４-０１-１５T１６:３０:００Z'),
-      );
+      const before: IsoTimeStamp = asIsoTimeStamp('2024-01-15T16:30:00Z');
       const after = subDuration(before, { hours: 2 });
-      expect(after).toEqual(
-        asAsciiDigits('２０２４-０１-１５T１４:３０:００Z'),
-      );
+      expect(after).toEqual('2024-01-15T14:30:00Z');
       expect(isIsoTimeStamp(after)).toBe(true);
     });
 
     then('it should subtract days correctly', () => {
-      const before: IsoTimeStamp = asIsoTimeStamp(
-        asAsciiDigits('２０２４-０２-０１T１２:００:００Z'),
-      );
+      const before: IsoTimeStamp = asIsoTimeStamp('2024-02-01T12:00:00Z');
       const after = subDuration(before, { days: 1 });
-      expect(after).toEqual(
-        asAsciiDigits('２０２４-０１-３１T１２:００:００Z'),
-      );
+      expect(after).toEqual('2024-01-31T12:00:00Z');
     });
 
     then('it should still be assignable to IsoTimeStamp', () => {
-      const before: IsoTimeStamp = asIsoTimeStamp(
-        asAsciiDigits('２０２４-０１-１５T１６:３０:００Z'),
-      );
+      const before: IsoTimeStamp = asIsoTimeStamp('2024-01-15T16:30:00Z');
       const after: IsoTimeStamp = subDuration(before, { hours: 2 });
       expect(isIsoTimeStamp(after)).toBe(true);
     });

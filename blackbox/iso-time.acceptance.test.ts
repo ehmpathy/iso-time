@@ -1,5 +1,3 @@
-import { asAsciiDigits } from '@/src/.test/asAsciiDigits';
-
 /**
  * acceptance tests for iso-time public api
  *
@@ -52,15 +50,9 @@ describe('iso-time acceptance', () => {
   given('stamp types and validators', () => {
     when('working with IsoTimeStamp', () => {
       then('should validate and cast correctly', () => {
-        const stamp = asIsoTimeStamp(
-          asAsciiDigits('２０２４-０６-１５T１０:３０:００Z'),
-        );
+        const stamp = asIsoTimeStamp('2024-06-15T10:30:00Z');
         expect(isIsoTimeStamp(stamp)).toBe(true);
-        expect(
-          asIsoTimeStamp(
-            new Date(asAsciiDigits('２０２４-０６-１５T１０:３０:００Z')),
-          ),
-        ).toEqual(stamp);
+        expect(asIsoTimeStamp(new Date('2024-06-15T10:30:00Z'))).toEqual(stamp);
       });
     });
 
@@ -92,20 +84,16 @@ describe('iso-time acceptance', () => {
   given('float types and validators', () => {
     when('working with IsoTimeFloat', () => {
       then('should cast from Date and validate', () => {
-        const time = asIsoTimeFloat(
-          new Date(asAsciiDigits('２０２４-０６-１５T１４:３０:４５Z')),
-        );
-        expect(time).toEqual(asAsciiDigits('１４:３０:４５'));
+        const time = asIsoTimeFloat(new Date('2024-06-15T14:30:45Z'));
+        expect(time).toEqual('14:30:45');
         expect(isIsoTimeFloat(time)).toBe(true);
-        expect(isIsoTimeFloat(asAsciiDigits('２５:００:００'))).toBe(false);
+        expect(isIsoTimeFloat('25:00:00')).toBe(false);
       });
     });
 
     when('working with IsoHourFloat', () => {
       then('should cast from Date and validate', () => {
-        const hour = asIsoHourFloat(
-          new Date(asAsciiDigits('２０２４-０６-１５T１４:３０:００Z')),
-        );
+        const hour = asIsoHourFloat(new Date('2024-06-15T14:30:00Z'));
         expect(hour).toEqual('14');
         expect(isIsoHourFloat(hour)).toBe(true);
         expect(isIsoHourFloat('25')).toBe(false);
@@ -114,9 +102,7 @@ describe('iso-time acceptance', () => {
 
     when('working with IsoMinuteFloat', () => {
       then('should cast from Date and validate', () => {
-        const minute = asIsoMinuteFloat(
-          new Date(asAsciiDigits('２０２４-０６-１５T１４:３０:００Z')),
-        );
+        const minute = asIsoMinuteFloat(new Date('2024-06-15T14:30:00Z'));
         expect(minute).toEqual('30');
         expect(isIsoMinuteFloat(minute)).toBe(true);
         expect(isIsoMinuteFloat('60')).toBe(false);
@@ -157,16 +143,12 @@ describe('iso-time acceptance', () => {
     when('working with IsoTimeStampRange', () => {
       then('should cast from Date and validate', () => {
         const range = asIsoTimeStampRange({
-          since: new Date(asAsciiDigits('２０２４-０６-１５T１０:００:００Z')),
-          until: new Date(asAsciiDigits('２０２４-０６-１５T１２:００:００Z')),
+          since: new Date('2024-06-15T10:00:00Z'),
+          until: new Date('2024-06-15T12:00:00Z'),
         });
         expect(isIsoTimeStampRange(range)).toBe(true);
-        expect(range.since).toEqual(
-          asAsciiDigits('２０２４-０６-１５T１０:００:００Z'),
-        );
-        expect(range.until).toEqual(
-          asAsciiDigits('２０２４-０６-１５T１２:００:００Z'),
-        );
+        expect(range.since).toEqual('2024-06-15T10:00:00Z');
+        expect(range.until).toEqual('2024-06-15T12:00:00Z');
       });
     });
 
@@ -213,39 +195,27 @@ describe('iso-time acceptance', () => {
 
     when('adding duration to a stamp', () => {
       then('should return correct result', () => {
-        const start = asIsoTimeStamp(
-          asAsciiDigits('２０２４-０６-１５T１０:００:００Z'),
-        );
+        const start = asIsoTimeStamp('2024-06-15T10:00:00Z');
         const duration: IsoDuration = { hours: 2, minutes: 30 };
         const result = addDuration(start, duration);
-        expect(result).toEqual(
-          asIsoTimeStamp(asAsciiDigits('２０２４-０６-１５T１２:３０:００Z')),
-        );
+        expect(result).toEqual(asIsoTimeStamp('2024-06-15T12:30:00Z'));
       });
     });
 
     when('subtracting duration from a stamp', () => {
       then('should return correct result', () => {
-        const start = asIsoTimeStamp(
-          asAsciiDigits('２０２４-０６-１５T１２:３０:００Z'),
-        );
+        const start = asIsoTimeStamp('2024-06-15T12:30:00Z');
         const duration: IsoDuration = { hours: 2, minutes: 30 };
         const result = subDuration(start, duration);
-        expect(result).toEqual(
-          asIsoTimeStamp(asAsciiDigits('２０２４-０６-１５T１０:００:００Z')),
-        );
+        expect(result).toEqual(asIsoTimeStamp('2024-06-15T10:00:00Z'));
       });
     });
 
     when('computing duration from a range', () => {
       then('should return correct duration', () => {
         const range = {
-          since: asIsoTimeStamp(
-            asAsciiDigits('２０２４-０６-１５T１０:００:００Z'),
-          ),
-          until: asIsoTimeStamp(
-            asAsciiDigits('２０２４-０６-１５T１２:３０:００Z'),
-          ),
+          since: asIsoTimeStamp('2024-06-15T10:00:00Z'),
+          until: asIsoTimeStamp('2024-06-15T12:30:00Z'),
         };
         const duration = getDuration({ of: { range } });
         expect(duration).toEqual({ hours: 2, minutes: 30 });
@@ -304,9 +274,7 @@ describe('iso-time acceptance', () => {
   given('cast operations', () => {
     when('converting stamp to milliseconds since epoch', () => {
       then('should return correct value', () => {
-        const epoch = asIsoTimeStamp(
-          asAsciiDigits('１９７０-０１-０１T００:００:００Z'),
-        );
+        const epoch = asIsoTimeStamp('1970-01-01T00:00:00Z');
         expect(toMillisecondsSinceEpoch(epoch)).toEqual(0);
         expect(toMse(epoch)).toEqual(0);
       });

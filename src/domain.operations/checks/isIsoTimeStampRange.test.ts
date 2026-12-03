@@ -1,12 +1,11 @@
-import { asAsciiDigits } from '@/src/.test/asAsciiDigits';
 import { isIsoTimeStampRange } from '@/src/domain.operations/checks/isIsoTimeStampRange';
 
 describe('isIsoTimeStampRange', () => {
   it('should return true for valid range', () => {
     expect(
       isIsoTimeStampRange({
-        since: asAsciiDigits('２０２４-０１-１５T１４:３０:００Z'),
-        until: asAsciiDigits('２０２４-０１-１５T１６:３０:００Z'),
+        since: '2024-01-15T14:30:00Z',
+        until: '2024-01-15T16:30:00Z',
       }),
     ).toBe(true);
   });
@@ -14,8 +13,8 @@ describe('isIsoTimeStampRange', () => {
   it('should return true for same since and until', () => {
     expect(
       isIsoTimeStampRange({
-        since: asAsciiDigits('２０２４-０１-１５T１４:３０:００Z'),
-        until: asAsciiDigits('２０２４-０１-１５T１４:３０:００Z'),
+        since: '2024-01-15T14:30:00Z',
+        until: '2024-01-15T14:30:00Z',
       }),
     ).toBe(true);
   });
@@ -23,8 +22,8 @@ describe('isIsoTimeStampRange', () => {
   it('should return true for reverse order (until before since)', () => {
     expect(
       isIsoTimeStampRange({
-        since: asAsciiDigits('２０２４-０１-１５T１６:３０:００Z'),
-        until: asAsciiDigits('２０２４-０１-１５T１４:３０:００Z'),
+        since: '2024-01-15T16:30:00Z',
+        until: '2024-01-15T14:30:00Z',
       }),
     ).toBe(true);
   });
@@ -41,8 +40,8 @@ describe('isIsoTimeStampRange', () => {
   it('should return false for wrong keys (start/end)', () => {
     expect(
       isIsoTimeStampRange({
-        start: asAsciiDigits('２０２４-０１-１５T１４:３０:００Z'),
-        end: asAsciiDigits('２０２４-０１-１５T１６:３０:００Z'),
+        start: '2024-01-15T14:30:00Z',
+        end: '2024-01-15T16:30:00Z',
       }),
     ).toBe(false);
   });
@@ -50,8 +49,8 @@ describe('isIsoTimeStampRange', () => {
   it('should return false for wrong keys (from/to)', () => {
     expect(
       isIsoTimeStampRange({
-        from: asAsciiDigits('２０２４-０１-１５T１４:３０:００Z'),
-        to: asAsciiDigits('２０２４-０１-１５T１６:３０:００Z'),
+        from: '2024-01-15T14:30:00Z',
+        to: '2024-01-15T16:30:00Z',
       }),
     ).toBe(false);
   });
@@ -65,17 +64,12 @@ describe('isIsoTimeStampRange', () => {
   });
 
   it('should return false for string', () => {
-    expect(
-      isIsoTimeStampRange(asAsciiDigits('２０２４-０１-１５T１４:３０:００Z')),
-    ).toBe(false);
+    expect(isIsoTimeStampRange('2024-01-15T14:30:00Z')).toBe(false);
   });
 
   it('should return false for array', () => {
     expect(
-      isIsoTimeStampRange([
-        asAsciiDigits('２０２４-０１-１５T１４:３０:００Z'),
-        asAsciiDigits('２０２４-０１-１５T１６:３０:００Z'),
-      ]),
+      isIsoTimeStampRange(['2024-01-15T14:30:00Z', '2024-01-15T16:30:00Z']),
     ).toBe(false);
   });
 
@@ -87,7 +81,7 @@ describe('isIsoTimeStampRange', () => {
     expect(
       isIsoTimeStampRange({
         since: 'invalid',
-        until: asAsciiDigits('２０２４-０１-１５T１６:３０:００Z'),
+        until: '2024-01-15T16:30:00Z',
       }),
     ).toBe(false);
   });
@@ -95,7 +89,7 @@ describe('isIsoTimeStampRange', () => {
   it('should return false when until is invalid', () => {
     expect(
       isIsoTimeStampRange({
-        since: asAsciiDigits('２０２４-０１-１５T１４:３０:００Z'),
+        since: '2024-01-15T14:30:00Z',
         until: 'invalid',
       }),
     ).toBe(false);
